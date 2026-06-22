@@ -77,7 +77,7 @@ __v0_jsx-dev-runtime.ts
 # Keep the deployable PHP backend in this repository.
 !backend/
 !backend/**
-
+backend
 # PHP dependency and test artifacts, if added later
 backend/vendor/
 backend/.phpunit.cache/
