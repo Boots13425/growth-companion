@@ -1,0 +1,239 @@
+.profile-page {
+  padding: var(--spacing-lg);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Page Header */
+.profile-header {
+  margin-bottom: var(--spacing-2xl);
+  padding: var(--spacing-lg) 0;
+}
+
+.profile-header h1 {
+  font-size: 32px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.profile-header p {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Identity Traits Container */
+.identity-traits-container {
+  margin-bottom: var(--spacing-2xl);
+  animation: fadeIn var(--transition-base);
+}
+
+.identity-traits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Identity Trait Card */
+.identity-trait-card {
+  padding: var(--spacing-lg);
+  animation: slideUp var(--transition-base);
+  transition: all var(--transition-base);
+}
+
+.identity-trait-card:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.identity-trait-card:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.identity-trait-card:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.identity-trait-card:nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.identity-trait-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Trait Header */
+.trait-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-md);
+  gap: var(--spacing-md);
+}
+
+.trait-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.trait-badge {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+  color: var(--color-text);
+  padding: 4px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Trait Description */
+.trait-description {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.5;
+}
+
+/* Trait Progress */
+.trait-progress {
+  margin-bottom: var(--spacing-md);
+}
+
+.progress-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text);
+}
+
+.progress-percentage {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+  border-radius: 4px;
+  transition: width var(--transition-slow);
+}
+
+/* Trait Milestone */
+.trait-milestone {
+  padding: var(--spacing-md);
+  background-color: var(--color-light-bg);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-accent);
+}
+
+.trait-milestone p {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Philosophy Card */
+.philosophy-card {
+  padding: var(--spacing-xl);
+  background: linear-gradient(135deg, var(--color-lavender) 0%, var(--color-primary) 100%);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+
+.philosophy-card h2 {
+  font-size: 20px;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text);
+}
+
+.philosophy-card p {
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Empty State */
+.empty-state {
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  text-align: center;
+  animation: fadeIn var(--transition-base);
+}
+
+.empty-state .empty-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.empty-state .empty-subtitle {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .profile-page {
+    padding: var(--spacing-md);
+  }
+
+  .profile-header h1 {
+    font-size: 24px;
+  }
+
+  .trait-header {
+    flex-direction: column;
+  }
+
+  .trait-badge {
+    width: 100%;
+    text-align: center;
+  }
+
+  .philosophy-card {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

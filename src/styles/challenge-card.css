@@ -1,0 +1,130 @@
+.challenge-card {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.challenge-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.challenge-card.completed {
+  border-color: #cfe4d7;
+  background: linear-gradient(145deg, #f5fbf7, white);
+}
+
+.challenge-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.challenge-category-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 15px;
+  color: var(--color-primary);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.challenge-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.challenge-title {
+  margin: 0 0 5px;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.challenge-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.challenge-category,
+.challenge-target {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.challenge-target::before {
+  margin-right: 7px;
+  color: #b9bfbc;
+  content: "•";
+}
+
+.challenge-description {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.challenge-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.challenge-difficulty {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.difficulty-easy {
+  color: #276046;
+  background: var(--color-mint);
+}
+
+.difficulty-medium {
+  color: #80502c;
+  background: var(--color-accent-soft);
+}
+
+.difficulty-hard {
+  color: #87433e;
+  background: var(--color-error);
+}
+
+.challenge-completed-badge {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: #276046;
+  background: var(--color-success);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 520px) {
+  .challenge-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .challenge-footer .button,
+  .challenge-completed-badge {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
