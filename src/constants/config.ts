@@ -1,5 +1,5 @@
 export const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost/growth-companion/backend/api';
+  import.meta.env.VITE_API_URL || 'https://growthcompanion.infinityfree.me/api';
 
 export const CATEGORY_ICONS = {
   wellness: '\u{1F33F}',
