@@ -4,10 +4,10 @@ require_once __DIR__ . "/app.php";
 
 class Database
 {
-    private string $host = "localhost";
-    private string $db_name = "growth_companion";
-    private string $username = "root";
-    private string $password = "";
+    private string $host = "sql207.infinityfree.com";
+    private string $db_name = "if0_42270423_growth_companion";
+    private string $username = "if0_42270423";
+    private string $password = "FggjD6micG40j6t";
 
     public ?PDO $conn = null;
 
@@ -118,32 +118,87 @@ class Database
             $this->conn->exec($statement);
         }
 
-        $this->ensureChallengeTemplateColumns();
+        $this->ensureExistingSchemaColumns();
         $this->seedStarterData();
     }
 
-    private function ensureChallengeTemplateColumns(): void
+    private function ensureExistingSchemaColumns(): void
     {
-        $columns = [
+        $this->ensureColumns("challenge_templates", [
+            "description" => "TEXT NOT NULL",
+            "category" => "VARCHAR(50) NOT NULL DEFAULT 'growth'",
+            "difficulty" => "VARCHAR(20) NOT NULL DEFAULT 'easy'",
             "target_unit" => "VARCHAR(50) NOT NULL DEFAULT 'times'",
             "base_target" => "INT NOT NULL DEFAULT 1",
             "target_step" => "INT NOT NULL DEFAULT 1",
             "max_target" => "INT NOT NULL DEFAULT 1",
-            "min_level" => "INT NOT NULL DEFAULT 1"
-        ];
+            "min_level" => "INT NOT NULL DEFAULT 1",
+            "active" => "TINYINT(1) NOT NULL DEFAULT 1"
+        ]);
 
+        $this->ensureColumns("daily_challenges", [
+            "challenge_date" => "DATE NOT NULL",
+            "template_id" => "INT NOT NULL",
+            "target_value" => "INT NOT NULL DEFAULT 1",
+            "completed" => "TINYINT(1) NOT NULL DEFAULT 0",
+            "completed_at" => "DATETIME NULL"
+        ]);
+
+        $this->ensureColumns("identity_traits", [
+            "description" => "TEXT NOT NULL"
+        ]);
+
+        $this->ensureColumns("trait_progress", [
+            "trait_id" => "INT NOT NULL",
+            "points" => "INT NOT NULL DEFAULT 0"
+        ]);
+
+        $this->ensureColumns("challenge_trait_rewards", [
+            "points_awarded" => "INT NOT NULL DEFAULT 10"
+        ]);
+
+        $this->ensureColumns("streaks", [
+            "user_id" => "INT NOT NULL DEFAULT 1",
+            "current_streak" => "INT NOT NULL DEFAULT 0",
+            "longest_streak" => "INT NOT NULL DEFAULT 0",
+            "last_completed_date" => "DATE NULL"
+        ]);
+
+        $this->ensureColumns("achievements", [
+            "description" => "TEXT NOT NULL",
+            "badge" => "VARCHAR(20) NOT NULL DEFAULT '*'"
+        ]);
+
+        $this->ensureColumns("user_achievements", [
+            "achievement_id" => "INT NOT NULL",
+            "unlocked_at" => "DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP"
+        ]);
+
+        $this->ensureColumns("companion_profile", [
+            "journey_started_on" => "DATE NOT NULL",
+            "daily_challenge_count" => "INT NOT NULL DEFAULT 3"
+        ]);
+    }
+
+    private function ensureColumns(string $tableName, array $columns): void
+    {
         foreach ($columns as $name => $definition) {
-            $stmt = $this->conn->prepare("
-                SELECT COUNT(*)
-                FROM information_schema.COLUMNS
-                WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'challenge_templates' AND COLUMN_NAME = ?
-            ");
-            $stmt->execute([$this->db_name, $name]);
-
-            if ((int)$stmt->fetchColumn() === 0) {
-                $this->conn->exec("ALTER TABLE challenge_templates ADD COLUMN {$name} {$definition}");
+            if (!$this->columnExists($tableName, $name)) {
+                $this->conn->exec("ALTER TABLE {$tableName} ADD COLUMN {$name} {$definition}");
             }
         }
+    }
+
+    private function columnExists(string $tableName, string $columnName): bool
+    {
+        $stmt = $this->conn->prepare("
+            SELECT COUNT(*)
+            FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?
+        ");
+        $stmt->execute([$this->db_name, $tableName, $columnName]);
+
+        return (int)$stmt->fetchColumn() > 0;
     }
 
     private function seedStarterData(): void

@@ -1,12 +1,15 @@
 <?php
 
+require_once __DIR__ . "/error-handler.php";
+
 // 1. Define which domains are allowed to access this API
 $allowed_origins = [
     "http://localhost:3000",
-    "https://your-vercel-app.vercel.app" 
+    "http://localhost:5173",
+    "https://growth-companion-gilt.vercel.app"
 ];
 
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$origin = rtrim($_SERVER['HTTP_ORIGIN'] ?? '', "/");
 
 if (in_array($origin, $allowed_origins)) {
     header("Access-Control-Allow-Origin: " . $origin);

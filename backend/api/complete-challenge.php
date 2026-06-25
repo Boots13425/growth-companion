@@ -41,7 +41,7 @@ if (!(bool)$challenge["completed"]) {
     ");
     $stmt->execute([$challengeId]);
 
-    (new IdentityEngine())->awardPoints((int)$challenge["template_id"]);
+    (new IdentityEngine($db))->awardPoints((int)$challenge["template_id"]);
 }
 
 $streak = (new ProgressionEngine($db))->updateStreak();

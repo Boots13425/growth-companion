@@ -1,5 +1,6 @@
 <?php
 
+require_once "../helpers/cors.php";
 require_once "../config/database.php";
 require_once "../helpers/Response.php";
 

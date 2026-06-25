@@ -4,9 +4,9 @@ class IdentityEngine
 {
     private PDO $db;
 
-    public function __construct()
+    public function __construct(?PDO $db = null)
     {
-        $this->db = (new Database())->connect();
+        $this->db = $db ?? (new Database())->connect();
     }
 
     public function awardPoints($templateId)
